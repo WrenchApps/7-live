@@ -1,0 +1,12 @@
+# Orientações para o Codex
+
+Este monorepo reúne o projeto de um aplicativo de saúde para a comunidade adventista.
+
+- Considere o aplicativo Android (`android/`), o portal web (`web/`) e o backend (`backend/`) ao identificar os componentes afetados por uma funcionalidade.
+- Siga a decisão 005 em `docs/decisoes.md` ao planejar e implementar funcionalidades. Use Kotlin com Jetpack Compose no Android e TypeScript com React e Vite no portal.
+- Siga a decisão 006 no backend em Go com PostgreSQL. Organize as aplicações por domínio em `backend/business/`. Mantenha as regras de negócio independentes dos projetos em `backend/entrypoint/android/` e `backend/entrypoint/web/`. Ao alterar uma API REST, atualize o contrato OpenAPI correspondente.
+- Aplique a decisão 007 ao especificar, planejar e implementar qualquer BFF em `backend/entrypoint/`. O uso do [GoWrench](https://github.com/WrenchApps/GoWrench) é obrigatório para todos os BFFs atuais e futuros.
+- Escreva as especificações em português do Brasil usando o GitHub Spec Kit.
+- Antes de implementar uma funcionalidade, consulte a especificação em `specs/`. Se ela ainda não existir, comece pelo fluxo de especificação do Spec Kit.
+- Acrescente cada decisão confirmada ao histórico em `docs/decisoes.md`. Quando uma decisão mudar, indique qual entrada anterior ela substitui. Atualize também a especificação da funcionalidade afetada, se houver.
+- Use dados fictícios nos exemplos e testes. Não inclua informações pessoais de saúde no repositório.

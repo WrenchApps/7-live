@@ -11,4 +11,5 @@ Este monorepo reúne o projeto de um aplicativo de saúde para a comunidade adve
 - Escreva as especificações em português do Brasil usando o GitHub Spec Kit.
 - Antes de implementar uma funcionalidade, consulte a especificação em `specs/`. Se ela ainda não existir, comece pelo fluxo de especificação do Spec Kit.
 - Acrescente cada decisão confirmada ao histórico em `docs/decisoes.md`. Quando uma decisão mudar, indique qual entrada anterior ela substitui. Atualize também a especificação da funcionalidade afetada, se houver.
+- Abra os pull requests prontos para revisão por padrão. Use rascunho (Draft) somente se o usuário pedir explicitamente (decisão 011).
 - Use dados fictícios nos exemplos e testes. Não inclua informações pessoais de saúde no repositório.

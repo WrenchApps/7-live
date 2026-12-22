@@ -13,8 +13,8 @@ type memory struct {
 	archived bool
 }
 
-func (m *memory) List(context.Context, int64, string) ([]domain.Habit, error) {
-	return []domain.Habit{{Goal: m.goal, Total: m.total}}, nil
+func (m *memory) Range(_ context.Context, _ int64, _, _ string) (domain.Calendar, error) {
+	return domain.Calendar{"2026-01-02": {{Goal: m.goal, Total: m.total}}}, nil
 }
 func (m *memory) Create(_ context.Context, _ int64, _ string, g domain.Goal) error {
 	m.goal = g

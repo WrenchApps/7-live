@@ -19,28 +19,30 @@ func (s Store) Owner(ctx context.Context, token string) (int64, error) {
 	return id, err
 }
 
-func (s Store) List(ctx context.Context, account int64, date string) ([]domain.Habit, error) {
+func (s Store) Range(ctx context.Context, account int64, start, end string) (domain.Calendar, error) {
 	rows, err := s.DB.QueryContext(ctx, `
- SELECT h.id,h.name,h.pillar,h.unit,t.target,COALESCE(r.total,0),
+ WITH dates AS (SELECT $2::date+i AS day FROM generate_series(0,$3::date-$2::date) AS i)
+ SELECT to_char(d.day,'YYYY-MM-DD'),h.id,h.name,h.pillar,h.unit,t.target,COALESCE(r.total,0),
  CASE WHEN h.archived_from IS NULL THEN COALESCE(n.target,0) ELSE 0 END,
- COALESCE(h.archived_from=$2::date+1,false)
- FROM habits h
- JOIN LATERAL (SELECT target FROM habit_targets WHERE habit_id=h.id AND starts_on<=$2::date ORDER BY starts_on DESC LIMIT 1) t ON true
- LEFT JOIN habit_targets n ON n.habit_id=h.id AND n.starts_on=$2::date+1
- LEFT JOIN habit_totals r ON r.habit_id=h.id AND r.recorded_on=$2::date
- WHERE h.account_id=$1 AND (h.archived_from IS NULL OR h.archived_from>$2::date)
- ORDER BY h.id`, account, date)
+ COALESCE(h.archived_from=d.day+1,false)
+ FROM dates d CROSS JOIN habits h
+ JOIN LATERAL (SELECT target FROM habit_targets WHERE habit_id=h.id AND starts_on<=d.day ORDER BY starts_on DESC LIMIT 1) t ON true
+ LEFT JOIN habit_targets n ON n.habit_id=h.id AND n.starts_on=d.day+1
+ LEFT JOIN habit_totals r ON r.habit_id=h.id AND r.recorded_on=d.day
+ WHERE h.account_id=$1 AND (h.archived_from IS NULL OR h.archived_from>d.day)
+ ORDER BY d.day,h.id`, account, start, end)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var habits []domain.Habit
+	habits := domain.Calendar{}
 	for rows.Next() {
+		var date string
 		var h domain.Habit
-		if err := rows.Scan(&h.ID, &h.Name, &h.Pillar, &h.Unit, &h.Target, &h.Total, &h.NextTarget, &h.ArchiveTomorrow); err != nil {
+		if err := rows.Scan(&date, &h.ID, &h.Name, &h.Pillar, &h.Unit, &h.Target, &h.Total, &h.NextTarget, &h.ArchiveTomorrow); err != nil {
 			return nil, err
 		}
-		habits = append(habits, h)
+		habits[date] = append(habits[date], h)
 	}
 	return habits, rows.Err()
 }

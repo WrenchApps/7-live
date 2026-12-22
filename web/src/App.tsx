@@ -15,6 +15,7 @@ import "@fontsource/lora/500.css";
 import "./style.css";
 import { Profile } from "./Profile";
 import { Today } from "./Today";
+import { History } from "./History";
 import { validate } from "./validation";
 
 type Mode = "login" | "register";
@@ -82,9 +83,9 @@ function Field({
 }
 
 function App() {
-  const [profile, setProfile] = useState(location.hash === "#perfil");
+  const [route, setRoute] = useState(location.hash);
   useEffect(() => {
-    const navigate = () => setProfile(location.hash === "#perfil");
+    const navigate = () => setRoute(location.hash);
     window.addEventListener("hashchange", navigate);
     return () => window.removeEventListener("hashchange", navigate);
   }, []);
@@ -210,17 +211,30 @@ function App() {
     }
   }
 
-  const Screen = profile ? Profile : Today;
+  const Screen =
+    route === "#perfil" ? Profile : route === "#historico" ? History : Today;
   if (session)
     return (
       <div id="private">
         <header className="account-bar">
           <Brand />
           <nav aria-label="Meu espaço">
-            <a href="#hoje" aria-current={!profile ? "page" : undefined}>
+            <a
+              href="#hoje"
+              aria-current={Screen === Today ? "page" : undefined}
+            >
               Hoje
             </a>
-            <a href="#perfil" aria-current={profile ? "page" : undefined}>
+            <a
+              href="#historico"
+              aria-current={Screen === History ? "page" : undefined}
+            >
+              Histórico
+            </a>
+            <a
+              href="#perfil"
+              aria-current={Screen === Profile ? "page" : undefined}
+            >
               Perfil
             </a>
           </nav>

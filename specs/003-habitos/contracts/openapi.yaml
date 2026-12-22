@@ -120,8 +120,9 @@ components:
         application/json:
           schema:
             type: object
-            required: [date, habits, completed, percent]
+            required: [date, habits, completed, percent, streak]
             properties:
+              streak: {type: integer, minimum: 0, description: Sequência geral atual em dias}
               date: {type: string, format: date}
               completed: {type: integer}
               percent: {type: integer, nullable: true, minimum: 0, maximum: 100}

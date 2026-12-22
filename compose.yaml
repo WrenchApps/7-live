@@ -17,9 +17,16 @@ services:
       PGPASSWORD: local-dev
     volumes:
       - ./backend/business/identity/migrations:/migrations:ro
+      - ./backend/business/habits/migrations:/habits:ro
     depends_on:
       db: {condition: service_healthy}
-    command: ["psql","-h","db","-U","seven","-v","ON_ERROR_STOP=1","-f","/migrations/002.sql"]
+    command: ["psql","-h","db","-U","seven","-v","ON_ERROR_STOP=1","-f","/migrations/002.sql","-f","/habits/003.sql"]
+  habits:
+    build: ./backend/business/habits
+    environment:
+      DATABASE_URL: postgres://seven:local-dev@db/seven?sslmode=disable
+    depends_on:
+      migrate: {condition: service_completed_successfully}
   identity:
     build: ./backend/business/identity
     environment:
@@ -35,7 +42,7 @@ services:
       PATH_FILE_CONFIG: /config.yaml
     volumes:
       - ./backend/entrypoint/web/config.yaml:/config.yaml:ro
-    depends_on: [identity]
+    depends_on: [identity, habits]
   web:
     build: ./web
     ports: ["127.0.0.1:5173:80"]
@@ -46,6 +53,17 @@ services:
     working_dir: /src
     volumes:
       - ./backend/business/identity:/src:ro
+    environment:
+      TEST_DATABASE_URL: postgres://seven:local-dev@db/seven?sslmode=disable
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    command: ["sh", "-c", "go test ./... && go vet ./..."]
+  test-habits:
+    profiles: [test]
+    image: golang:1.25-alpine
+    working_dir: /src
+    volumes:
+      - ./backend/business/habits:/src:ro
     environment:
       TEST_DATABASE_URL: postgres://seven:local-dev@db/seven?sslmode=disable
     depends_on:

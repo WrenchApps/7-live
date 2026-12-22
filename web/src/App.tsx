@@ -14,6 +14,7 @@ import "@fontsource-variable/dm-sans";
 import "@fontsource/lora/500.css";
 import "./style.css";
 import { Profile } from "./Profile";
+import { Today } from "./Today";
 import { validate } from "./validation";
 
 type Mode = "login" | "register";
@@ -81,6 +82,12 @@ function Field({
 }
 
 function App() {
+  const [profile, setProfile] = useState(location.hash === "#perfil");
+  useEffect(() => {
+    const navigate = () => setProfile(location.hash === "#perfil");
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, []);
   const [mode, setMode] = useState<Mode>("login");
   const [session, setSession] = useState<Session>();
   const [busy, setBusy] = useState(true);
@@ -203,11 +210,20 @@ function App() {
     }
   }
 
+  const Screen = profile ? Profile : Today;
   if (session)
     return (
       <div id="private">
         <header className="account-bar">
           <Brand />
+          <nav aria-label="Meu espaço">
+            <a href="#hoje" aria-current={!profile ? "page" : undefined}>
+              Hoje
+            </a>
+            <a href="#perfil" aria-current={profile ? "page" : undefined}>
+              Perfil
+            </a>
+          </nav>
           <span>{session.email}</span>
           <button disabled={busy} onClick={logout}>
             Sair <LogOut size={17} />
@@ -218,7 +234,7 @@ function App() {
             {errors.form}
           </p>
         )}
-        <Profile
+        <Screen
           key={session.email}
           onExpired={() => {
             setSession(undefined);

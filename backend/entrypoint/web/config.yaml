@@ -5,10 +5,20 @@ service:
   hideBodyLogs: true
 api:
   endpoints:
+    - route: /api/habits
+      isProxy: true
+      actionId: habits
     - route: /api
       isProxy: true
       actionId: identity
 actions:
+  - id: habits
+    type: httpRequest
+    http:
+      request:
+        url: http://habits:8080
+        headers:
+          Cookie: "{{wrenchContext.request.headers.cookie}}"
   - id: identity
     type: httpRequest
     http:

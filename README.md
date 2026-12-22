@@ -1,4 +1,4 @@
-# 7-live
+# 7 Lives
 
 Monorepo de um aplicativo de saúde para a comunidade adventista.
 

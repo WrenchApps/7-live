@@ -1,4 +1,4 @@
-# Histórico de decisões do 7-live
+# Histórico de decisões do 7 Lives
 
 ## 001 — Organização do monorepo
 
@@ -10,11 +10,11 @@ Usamos o GitHub Spec Kit com o Codex. Cada funcionalidade tem uma especificaçã
 
 ## 003 — Linguagem do backend
 
-O backend do 7-live será desenvolvido em Go (Golang).
+O backend do 7 Lives será desenvolvido em Go (Golang).
 
 ## 004 — Portal web
 
-O 7-live também terá um portal web. A estrutura da decisão 001 passa a incluir [web/](../web/) para manter o frontend do portal separado do aplicativo Android e do backend em Go.
+O 7 Lives também terá um portal web. A estrutura da decisão 001 passa a incluir [web/](../web/) para manter o frontend do portal separado do aplicativo Android e do backend em Go.
 
 ## 005 — Tecnologias dos aplicativos e arquitetura compartilhada
 
@@ -57,4 +57,8 @@ O primeiro ciclo prioriza o portal web e o backend. Cada [especificação](../sp
 
 Ao concluir cada ajuste, o Codex deve validar e publicar as mudanças da tarefa, abrir um PR para `main` se ainda não houver um para o ajuste e enviar o link ao usuário. Se já existir um PR aberto para o mesmo trabalho, atualize-o e envie o mesmo link. Essa autorização dispensa nova confirmação para o envio e a abertura do PR. O merge continua sendo uma decisão separada.
 
-Abra os pull requests do 7-live prontos para revisão por padrão. Use o modo rascunho (Draft) apenas quando solicitado explicitamente.
+Abra os pull requests do 7 Lives prontos para revisão por padrão. Use o modo rascunho (Draft) apenas quando solicitado explicitamente.
+
+## 012 — Nome do projeto
+
+O nome público passa a ser **7 Lives** para permitir a escolha de um domínio disponível. O repositório fica em [WrenchApps/7-lives](https://github.com/WrenchApps/7-lives) e o pacote web usa o identificador `seven-lives`.

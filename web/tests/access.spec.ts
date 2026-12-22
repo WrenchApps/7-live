@@ -72,7 +72,7 @@ test("expiração oculta dados mesmo sem interação em tela pequena", async ({
       json: { email, expiresAt: new Date(Date.now() + 1500).toISOString() },
     }),
   );
-  await page.goto(url);
+  await page.goto(url + "/#perfil");
   await expect(page.getByText(email)).toBeVisible();
   await expect(
     page.getByText("Sua sessão expirou. Entre novamente."),

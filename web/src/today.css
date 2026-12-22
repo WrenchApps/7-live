@@ -1,0 +1,304 @@
+.account-bar nav {
+  display: flex;
+  gap: 4px;
+  font-weight: 650;
+  padding: 4px;
+  background: #edf3ee;
+  border-radius: 14px;
+}
+.account-bar nav a {
+  padding: 7px 17px;
+  border-radius: 10px;
+}
+.account-bar a[aria-current] {
+  background: white;
+  color: #166450;
+  box-shadow: 0 1px 5px #143e3020;
+}
+.day-hero,
+.day-toolbar,
+.dialog-actions,
+.day-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.day-hero {
+  min-height: 182px;
+  padding-right: 7%;
+}
+.day-hero p,
+.day-hero h1 {
+  max-width: none;
+}
+.ring {
+  display: grid;
+  place-items: center;
+  width: 110px;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  background: #fffefa;
+  border-radius: 50%;
+  box-shadow: 0 5px 18px #10322d20;
+}
+.ring > * {
+  grid-area: 1/1;
+}
+.ring svg {
+  width: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke-width: 7;
+}
+.ring strong {
+  font-size: 1.45rem;
+}
+.today h2 {
+  font:
+    500 1.55rem/1.3 Lora,
+    serif;
+  letter-spacing: -0.03em;
+}
+.today .primary {
+  width: auto;
+  margin: 0;
+  padding: 0 19px;
+  height: 46px;
+}
+.day-toolbar {
+  margin: 28px 0 18px;
+}
+.first-habit,
+.habit-list li {
+  background: white;
+  border: 1px solid #d6e1da;
+  border-radius: 20px;
+}
+.first-habit {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 56px 18px;
+  margin-top: 22px;
+}
+.first-habit > svg {
+  background: #e6f4e7;
+  color: #277059;
+  width: 74px;
+  height: 74px;
+  padding: 18px;
+  border-radius: 50%;
+}
+.first-habit p {
+  max-width: 385px;
+  color: #536961;
+  margin-bottom: 8px;
+}
+.habit-list {
+  display: grid;
+  gap: 12px;
+}
+.habit-list li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+}
+.habit-list .done {
+  background: #f3faf4;
+}
+.habit-title {
+  flex: 1;
+  min-width: 0;
+}
+.today h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.habit-title small {
+  margin: 0;
+}
+.habit-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #e3f2e4;
+  color: #246b4c;
+  border-radius: 16px;
+}
+.habit-icon.water,
+.habit-icon.air {
+  background: #e1f2fa;
+  color: #266690;
+}
+.habit-icon.faith,
+.habit-icon.rest {
+  background: #f2eaff;
+  color: #715392;
+}
+.habit-icon.sun,
+.habit-icon.exercise {
+  background: #fff1d7;
+  color: #9c5422;
+}
+.habit-actions,
+.record,
+.habit-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.habit-actions {
+  min-width: 84px;
+  justify-content: flex-end;
+}
+.habit-actions button {
+  width: 42px;
+  height: 42px;
+  color: #496d60;
+  border-radius: 12px;
+}
+.record {
+  border: 1px solid #b8d0c4;
+  border-radius: 12px;
+  gap: 9px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.done .record,
+.record:hover,
+.habit-actions button:hover {
+  background: #e1f1e6;
+  color: #15563f;
+}
+.habit-dialog {
+  margin: auto;
+  width: min(440px, 94vw);
+  padding: 26px;
+  border-radius: 22px;
+  color: #163e36;
+  max-height: 92dvh;
+}
+.habit-dialog::backdrop {
+  background: #163e3660;
+  backdrop-filter: blur(3px);
+}
+.habit-dialog h3,
+.habit-dialog label {
+  margin-top: 18px;
+}
+.habit-dialog p {
+  color: #536961;
+  margin-top: 10px;
+}
+.habit-dialog input,
+.habit-dialog select {
+  display: block;
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid #bdcdc6;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 400;
+  margin-top: 6px;
+}
+.habit-dialog input:focus,
+.habit-dialog select:focus {
+  outline: 3px solid #72b5a4;
+}
+.dialog-actions {
+  margin-top: 24px;
+}
+.day-error {
+  margin-top: 14px;
+  padding: 16px;
+  background: #fff1db;
+  border-radius: 12px;
+  color: #804023;
+}
+.day-error button {
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .account-bar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .account-bar nav {
+    order: 4;
+    width: 100%;
+  }
+  .account-bar nav a {
+    flex: 1;
+    text-align: center;
+  }
+  .account-bar > span {
+    order: 3;
+    width: 100%;
+  }
+  .account-bar button {
+    margin-left: auto;
+  }
+  .day-hero {
+    min-height: 142px;
+    padding: 16px;
+    gap: 6px;
+    background:
+      linear-gradient(90deg, #e1f0e7 40%, transparent),
+      url(/vale.svg) center 60% / 100% 395px;
+  }
+  .day-hero p {
+    display: block;
+    font-size: 0.87rem;
+    max-width: 190px;
+  }
+  .day-hero .eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+  }
+  .ring {
+    width: 78px;
+  }
+  .ring strong {
+    font-size: 1.05rem;
+  }
+  .today h2 {
+    font-size: 1.22rem;
+  }
+  .today .primary {
+    padding: 0 12px;
+    font-size: 0.9rem;
+    gap: 4px;
+  }
+  .day-toolbar {
+    gap: 6px;
+    margin: 20px 0 12px;
+  }
+  .habit-list li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+    padding: 16px;
+  }
+  .habit-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .habit-actions {
+    min-width: 0;
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .habit-actions button {
+    width: 36px;
+  }
+  .record {
+    grid-column: 1/-1;
+  }
+}

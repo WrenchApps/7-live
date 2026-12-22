@@ -1,6 +1,6 @@
 # Especificação funcional — Hábitos e metas diárias
 
-**Identificador** `003-habitos` · **Criada em** 2026-12-21 · **Estado** Rascunho · **Entrega** MVP
+**Identificador** `003-habitos` · **Criada em** 2026-12-21 · **Estado** Implementada e validada localmente · **Entrega** MVP
 
 Quero escolher hábitos e conferir em uma única tela o que já consegui cumprir hoje.
 

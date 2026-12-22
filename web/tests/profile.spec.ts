@@ -23,7 +23,7 @@ test("perfil opcional, preferências e remoção após entrar novamente", async 
   page,
 }) => {
   const email = await enter(page.request);
-  await page.goto(url);
+  await page.goto(url + "/#perfil");
   const save = page.getByRole("button", { name: "Salvar alterações" });
   const reminders = page.getByRole("switch");
   const name = page.getByLabel("Nome", { exact: true });

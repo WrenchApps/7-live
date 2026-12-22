@@ -52,3 +52,7 @@ Em todo o projeto, escolha a solução mais simples que atenda aos requisitos at
 ## 010 — Portal web primeiro
 
 O primeiro ciclo prioriza o portal web e o backend. Cada [especificação](../specs/README.md) cobre a experiência no portal, as responsabilidades do BFF web e as regras de negócio. O aplicativo Android fica para um ciclo posterior.
+
+## 011 — Pull requests prontos para revisão
+
+Abra os pull requests do 7-live prontos para revisão por padrão. Use o modo rascunho (Draft) apenas quando solicitado explicitamente.

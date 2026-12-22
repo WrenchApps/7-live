@@ -2,6 +2,8 @@
 
 Monorepo de um aplicativo de saúde para a comunidade adventista.
 
+**Simplicidade em primeiro lugar.** Escolha a solução mais simples que atenda aos requisitos atuais e seja fácil de entender, testar e manter.
+
 ## Estrutura
 
 - [android/](android/) — aplicativo nativo em Kotlin com Jetpack Compose.
@@ -13,7 +15,7 @@ Monorepo de um aplicativo de saúde para a comunidade adventista.
 
 Usamos o [GitHub Spec Kit](https://github.com/github/spec-kit) com o Codex. As especificações ficam em `specs/` e são escritas em português do Brasil.
 
-1. Na preparação inicial, use `$speckit-constitution` para definir os princípios do projeto. O arquivo em `.specify/memory/constitution.md` ainda é um modelo.
+1. Consulte a [constituição](.specify/memory/constitution.md) e o [índice das especificações do portal](specs/README.md).
 2. Para cada funcionalidade, use `$speckit-specify` e descreva quem vai usá-la, o que precisa fazer e qual resultado espera.
 3. Revise a especificação e esclareça dúvidas com `$speckit-clarify`.
 4. Gere o plano com `$speckit-plan` e as tarefas com `$speckit-tasks`.

@@ -38,3 +38,17 @@ Assim, os formatos de entrada e saída podem evoluir por cliente sem duplicar re
 Toda aplicação BFF (Backend for Frontend) da camada de entrada deve usar o [GoWrench](https://github.com/WrenchApps/GoWrench). A decisão abrange os BFFs do Android e do portal web e qualquer BFF futuro. A obrigatoriedade não se estende às aplicações de negócio.
 
 A versão e a forma de integração serão definidas posteriormente, considerando a documentação do GoWrench.
+
+## 008 — Arquitetura interna das aplicações de negócio
+
+Cada aplicação em `backend/business/` terá um módulo Go próprio. Adotamos Clean Architecture para orientar as dependências, Vertical Slice para organizar os casos de uso e DDD para modelar o domínio. Cada caso de uso terá um handler e definirá as interfaces pequenas de que precisar. A infraestrutura implementará essas interfaces e o bootstrap injetará as dependências por construtores.
+
+Essa organização permite testar as regras e os casos de uso sem banco de dados ou serviços externos. O [guia técnico da Business Layer](arquitetura-business.md) detalha a estrutura, as restrições e os testes. Os BFFs continuam seguindo a decisão 007.
+
+## 009 — Simplicidade em primeiro lugar
+
+Em todo o projeto, escolha a solução mais simples que atenda aos requisitos atuais e seja fácil de entender, testar e manter. Só adicione camadas, abstrações ou dependências quando houver uma necessidade concreta.
+
+## 010 — Portal web primeiro
+
+O primeiro ciclo prioriza o portal web e o backend. Cada [especificação](../specs/README.md) cobre a experiência no portal, as responsabilidades do BFF web e as regras de negócio. O aplicativo Android fica para um ciclo posterior.

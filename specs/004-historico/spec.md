@@ -1,6 +1,6 @@
 # Especificação funcional — Histórico e evolução
 
-**Identificador** `004-historico` · **Criada em** 2026-12-21 · **Estado** Rascunho · **Entrega** MVP
+**Identificador** `004-historico` · **Criada em** 2026-12-21 · **Estado** Implementada e validada localmente · **Entrega** MVP
 
 Quero entender minha constância ao longo das semanas e dos meses, inclusive por pilar.
 

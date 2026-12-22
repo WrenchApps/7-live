@@ -7,6 +7,7 @@ import {
   Sprout,
   X,
   CalendarDays,
+  Flame,
   Circle,
   Settings2,
 } from "lucide-react";
@@ -31,6 +32,7 @@ type Habit = {
   archiveTomorrow: boolean;
 };
 type Day = {
+  streak: number;
   date: string;
   habits: Habit[];
   completed: number;
@@ -122,6 +124,13 @@ export function Today({ onExpired }: { onExpired: () => void }) {
             {date}
           </div>
           <h1>Hoje</h1>
+          <a
+            href="#historico"
+            className="inline-flex items-center gap-1 font-semibold text-sm text-emerald-900"
+          >
+            <Flame size={16} />{" "}
+            {day.streak === 1 ? "1 dia seguido" : day.streak + " dias seguidos"}
+          </a>
           <p aria-live="polite">
             {day.habits.length
               ? day.completed + " de " + day.habits.length + " metas cumpridas"

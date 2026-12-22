@@ -82,6 +82,18 @@ func TestRoutine(t *testing.T) {
 		t.Fatal("archived")
 	}
 	must(s.Record(ctx, owner, water, tomorrow, 11))
+	history := usecases.History{Reader: s}
+	report, err := history.Execute(ctx, owner, tomorrow, "", "week", "water")
+	must(err)
+	if report.Current.Planned != 2 || report.Current.Completed != 2 || report.Streak != 1 ||
+		report.Days[3].Habits[0].Target != 8 || report.Days[4].Habits[0].Target != 10 {
+		t.Fatal(report)
+	}
+	other, err := history.Execute(ctx, -1, tomorrow, "", "week", "")
+	must(err)
+	if other.Current.Planned != 0 || other.Streak != 0 {
+		t.Fatal(other)
+	}
 	if d := list(today); d.Habits[0].Target != 8 || d.Habits[0].Total != 8 || !d.Habits[1].ArchiveTomorrow || *d.Percent != 50 {
 		t.Fatal(d)
 	}

@@ -5,17 +5,16 @@ import (
 	"seven/habits/internal/domain"
 )
 
-type Reader interface {
-	List(context.Context, int64, string) ([]domain.Habit, error)
-}
 type Today struct{ Reader Reader }
 
 func (h Today) Execute(ctx context.Context, account int64, date string) (domain.Day, error) {
-	habits, err := h.Reader.List(ctx, account, date)
+	habits, streak, err := current(ctx, h.Reader, account, date)
 	if err != nil {
 		return domain.Day{}, err
 	}
-	return domain.Summary(date, habits), nil
+	day := domain.Summary(date, habits)
+	day.Streak = &streak
+	return day, nil
 }
 
 type Creator interface {

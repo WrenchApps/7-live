@@ -16,6 +16,7 @@ type Sessions interface {
 type API struct {
 	Sessions Sessions
 	Today    usecases.Today
+	History  usecases.History
 	Create   usecases.Create
 	Record   usecases.Record
 	Target   usecases.ChangeTarget
@@ -48,8 +49,8 @@ func (a API) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(status)
 	io.WriteString(w, "{}")
 }
-func (a API) execute(w http.ResponseWriter, r *http.Request) (domain.Day, error) {
-	var empty domain.Day
+func (a API) execute(w http.ResponseWriter, r *http.Request) (any, error) {
+	var empty any
 	if r.Method != "POST" {
 		return empty, domain.Missing
 	}
@@ -64,6 +65,10 @@ func (a API) execute(w http.ResponseWriter, r *http.Request) (domain.Day, error)
 	}
 
 	var read Calendar
+	var history struct {
+		Calendar
+		Period, Anchor, Pillar string
+	}
 	var create struct {
 		Mutation
 		domain.Goal
@@ -81,6 +86,9 @@ func (a API) execute(w http.ResponseWriter, r *http.Request) (domain.Day, error)
 	var cal *Calendar
 	var edit *Mutation
 	switch r.URL.Path {
+	case "/history":
+		input = &history
+		cal = &history.Calendar
 	case "/today":
 		input = &read
 		cal = &read
@@ -115,6 +123,8 @@ func (a API) execute(w http.ResponseWriter, r *http.Request) (domain.Day, error)
 		return empty, domain.Conflict
 	}
 	switch r.URL.Path {
+	case "/history":
+		return a.History.Execute(ctx, owner, date, history.Anchor, history.Period, history.Pillar)
 	case "/create":
 		err = a.Create.Execute(ctx, owner, date, create.Goal)
 	case "/record":

@@ -1,0 +1,73 @@
+openapi: 3.0.3
+info: {title: 7 Lives – Histórico, version: 1.0.0}
+security: [{session: []}]
+paths:
+  /api/habits/history:
+    post:
+      summary: Consultar calendário e comparação do titular sem alterar registros
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [zone, period]
+              properties:
+                zone: {type: string, example: America/Sao_Paulo}
+                period: {type: string, enum: [week, month]}
+                anchor: {type: string, format: date, description: Data do período até hoje. Padrão hoje.}
+                pillar: {type: string, enum: [food, water, sun, exercise, air, rest, balance, faith]}
+      responses:
+        '200':
+          description: Calendário privado até hoje
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [today, current, previous, partial, days, difference, streak]
+                properties:
+                  today: {type: string, format: date}
+                  current: {$ref: '#/components/schemas/Period'}
+                  previous: {$ref: '#/components/schemas/Period'}
+                  partial: {type: boolean}
+                  difference: {type: integer, nullable: true, description: Variação em pontos percentuais}
+                  streak: {type: integer, minimum: 0, description: Dias consecutivos sem filtro}
+                  days:
+                    type: array
+                    items:
+                      type: object
+                      required: [date, completed, percent, habits]
+                      properties:
+                        date: {type: string, format: date}
+                        completed: {type: integer}
+                        percent: {type: integer, nullable: true}
+                        habits:
+                          type: array
+                          items:
+                            type: object
+                            required: [id, name, pillar, unit, target, total, done]
+                            properties:
+                              id: {type: integer, format: int64}
+                              name: {type: string}
+                              pillar: {type: string}
+                              unit: {type: string}
+                              target: {type: integer}
+                              total: {type: integer}
+                              done: {type: boolean}
+        '400': {description: Intervalo, data, pilar ou fuso inválido}
+        '401': {description: Sessão ausente ou expirada}
+        '500': {description: Consulta indisponível}
+components:
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: seven_session}
+  schemas:
+    Period:
+      type: object
+      required: [start, end, completed, planned, percent]
+      properties:
+        start: {type: string, format: date}
+        end: {type: string, format: date}
+        completed: {type: integer}
+        planned: {type: integer}
+        percent: {type: integer, nullable: true, minimum: 0, maximum: 100}

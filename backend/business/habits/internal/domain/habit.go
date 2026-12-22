@@ -27,9 +27,7 @@ func (g *Goal) Validate() error {
 	if g.Name == "" || strings.ContainsRune(g.Name, 0) || utf8.RuneCountInString(g.Name) > 100 || g.Target <= 0 {
 		return Invalid
 	}
-	switch g.Pillar {
-	case "food", "water", "sun", "exercise", "air", "rest", "balance", "faith":
-	default:
+	if !ValidPillar(g.Pillar) {
 		return Invalid
 	}
 	switch g.Unit {
@@ -41,6 +39,14 @@ func (g *Goal) Validate() error {
 		}
 	}
 	return Invalid
+}
+
+func ValidPillar(p string) bool {
+	switch p {
+	case "food", "water", "sun", "exercise", "air", "rest", "balance", "faith":
+		return true
+	}
+	return false
 }
 
 func ValidateTotal(unit string, total int32) error {
@@ -69,6 +75,7 @@ type Habit struct {
 	Done            bool  `json:"done"`
 }
 type Day struct {
+	Streak    *int    `json:"streak,omitempty"`
 	Date      string  `json:"date"`
 	Habits    []Habit `json:"habits"`
 	Completed int     `json:"completed"`
@@ -86,11 +93,16 @@ func Summary(date string, habits []Habit) Day {
 			d.Completed++
 		}
 	}
-	if n := len(habits); n > 0 {
-		percent := (200*d.Completed + n) / (2 * n)
-		d.Percent = &percent
-	}
+	d.Percent = percentage(d.Completed, len(habits))
 	return d
+}
+
+func percentage(completed, planned int) *int {
+	if planned == 0 {
+		return nil
+	}
+	value := (200*completed + planned) / (2 * planned)
+	return &value
 }
 
 // Calendar dates are independent of the server's time zone and DST.

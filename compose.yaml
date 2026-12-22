@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: seven
+      POSTGRES_PASSWORD: local-dev
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./backend/business/identity/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "seven", "-h", "127.0.0.1"]
+      interval: 2s
+      retries: 20
+  identity:
+    build: ./backend/business/identity
+    environment:
+      DATABASE_URL: postgres://seven:local-dev@db/seven?sslmode=disable
+      COOKIE_SECURE: "false"
+      SESSION_TTL: ${SESSION_TTL:-1h}
+    depends_on:
+      db: {condition: service_healthy}
+  bff:
+    build: "https://github.com/WrenchApps/GoWrench.git#79720059d5086e5d24478e1afa5960946a5a21ce"
+    environment:
+      PORT: "9092"
+      PATH_FILE_CONFIG: /config.yaml
+    volumes:
+      - ./backend/entrypoint/web/config.yaml:/config.yaml:ro
+    depends_on: [identity]
+  web:
+    build: ./web
+    ports: ["127.0.0.1:5173:80"]
+    depends_on: [bff]
+  test-identity:
+    profiles: [test]
+    image: golang:1.25-alpine
+    working_dir: /src
+    volumes:
+      - ./backend/business/identity:/src:ro
+    environment:
+      TEST_DATABASE_URL: postgres://seven:local-dev@db/seven?sslmode=disable
+    depends_on:
+      db: {condition: service_healthy}
+    command: ["sh", "-c", "go test ./... && go vet ./..."]
+  e2e:
+    profiles: [test]
+    build:
+      context: ./web
+      dockerfile: Dockerfile.e2e
+    environment:
+      PORTAL_URL: http://web
+    depends_on: [web]
+volumes:
+  data:

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1100" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1">
+ <stop stop-color="#c0e2d9"/><stop offset=".46" stop-color="#ffedc7"/><stop offset=".7" stop-color="#ffc999"/>
+ </linearGradient>
+ <linearGradient id="river" x2="0" y2="1">
+ <stop stop-color="#fff2b5"/><stop offset="1" stop-color="#99d1b7"/>
+ </linearGradient>
+ <g id="pine"><path d="M-2 0V-30L-18-20 -8-41 -19-34 -6-60 -13-55 0-93 12-58 7-60 18-36 9-41 21-21 2-29 2 0Z"/></g>
+ <g id="branch" fill="#417b5d">
+ <path d="M0 0Q-60-93-57-244" fill="none" stroke="#417b5d" stroke-width="4"/>
+ <path d="M-22-45Q-95-62-114-125Q-43-120-22-45M-41-102Q-54-179 6-208Q8-154-41-102M-54-157Q-116-177-120-235Q-51-208-54-157M-57-218Q-83-269-42-314Q-23-252-57-218M-13-19Q-20-100 58-124Q44-49-13-19"/>
+ </g>
+</defs>
+<path fill="url(#sky)" d="M0 0H800V1100H0Z"/>
+<circle cx="530" cy="566" r="119" fill="#fffbd7" opacity=".3"/>
+<circle cx="530" cy="566" r="91" fill="#fffce3"/>
+<g fill="none" stroke="#376859" stroke-linecap="round" stroke-width="4">
+ <path d="M288 511q17-3 30 10 4-15 24-19M347 469q10-2 19 6 5-12 17-11M220 483q11-1 17 6 3-10 17-10"/>
+</g>
+<path fill="#eeb887" d="M0 636Q153 522 233 585T433 620L492 604Q560 574 634 603L800 512V1100H0Z"/>
+<path fill="#a6bd90" d="M0 520Q95 544 170 620T422 670Q580 678 800 556V1100H0Z"/>
+<path fill="#729e80" d="M0 688Q141 603 302 690T605 670L800 602V1100H0Z"/>
+<path fill="#418672" d="M0 584Q98 638 175 703T481 757Q631 714 800 656V1100H0Z"/>
+<path fill="url(#river)" d="M478 731Q705 740 590 764T445 807Q421 825 634 854T519 967L407 1100H174Q195 987 478 922T453 852Q283 831 409 790T478 731"/>
+<path fill="#245f51" d="M800 706Q714 800 511 804Q824 868 526 969L460 1100H800Z"/>
+<path fill="#20584a" d="M0 727Q118 800 308 816T303 937L0 1071Z"/>
+<g fill="#20584a"><use href="#pine" transform="translate(121 819) scale(1.6)"/><use href="#pine" transform="translate(179 829) scale(1.1)"/><use href="#pine" transform="translate(62 805) scale(2.2)"/></g>
+<g fill="#245f51"><use href="#pine" transform="translate(722 792) scale(1.5)"/><use href="#pine" transform="translate(671 811)"/><use href="#pine" transform="translate(759 783) scale(1.9)"/></g>
+<path fill="#113f39" d="M0 864Q151 910 337 1004T800 883V1100H0Z"/>
+<use href="#branch" transform="translate(120 1135) rotate(6)"/>
+<use href="#branch" transform="translate(700 1142) scale(-1.1 1.1)"/>
+<use href="#branch" transform="translate(635 1142) rotate(-28) scale(.74)"/>
+<use href="#branch" transform="translate(190 1142) rotate(45) scale(.8)"/>
+</svg>

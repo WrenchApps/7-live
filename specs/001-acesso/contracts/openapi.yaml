@@ -1,0 +1,67 @@
+openapi: 3.0.3
+info: {title: 7-live Web, version: 1.0.0}
+paths:
+  /api/register:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/Credentials'
+                - type: object
+                  required: [confirmation]
+                  properties:
+                    confirmation: {type: string, writeOnly: true}
+      responses:
+        '200': {description: Cadastro processado inclusive em duplicidade}
+        '400': {description: Dados inválidos}
+  /api/login:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Credentials'}
+      responses:
+        '200':
+          description: Sessão criada
+          headers:
+            Set-Cookie: {schema: {type: string}}
+        '401': {description: Credenciais inválidas}
+        '400': {description: Formato inválido}
+  /api/session:
+    get:
+      security: [{session: []}]
+      responses:
+        '200':
+          description: Titular da sessão
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [email, expiresAt]
+                properties:
+                  email: {type: string, format: email}
+                  expiresAt: {type: string, format: date-time}
+        '401': {description: Sessão ausente ou expirada}
+  /api/logout:
+    post:
+      security: [{session: []}]
+      responses:
+        '200':
+          description: Sessão encerrada
+          headers:
+            Set-Cookie: {schema: {type: string}}
+        '401': {description: Sessão inválida}
+components:
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: seven_session}
+  schemas:
+    Credentials:
+      type: object
+      required: [email, password]
+      properties:
+        email: {type: string, format: email, maxLength: 254}
+        password: {type: string, minLength: 15, maxLength: 128, writeOnly: true}

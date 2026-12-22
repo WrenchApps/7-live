@@ -1,6 +1,6 @@
 # Especificação funcional — Cadastro e autenticação
 
-**Identificador** `001-acesso` · **Criada em** 2026-12-21 · **Estado** Rascunho · **Entrega** MVP
+**Identificador** `001-acesso` · **Criada em** 2026-12-21 · **Estado** Implementada e validada localmente · **Entrega** MVP
 
 Quero criar uma conta e voltar ao meu espaço privado em outro momento.
 

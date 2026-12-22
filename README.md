@@ -6,6 +6,8 @@ Monorepo de um aplicativo de saúde para a comunidade adventista.
 
 ## Estrutura
 
+Para testar o acesso local, execute `docker compose up --build -d` na raiz e abra [o portal](http://localhost:5173). Consulte o [guia de execução e testes](specs/001-acesso/quickstart.md).
+
 - [android/](android/) — aplicativo nativo em Kotlin com Jetpack Compose.
 - [web/](web/) — portal em TypeScript com React e Vite.
 - [backend/](backend/) — aplicações de negócio em Go com PostgreSQL e APIs REST para Android e web.

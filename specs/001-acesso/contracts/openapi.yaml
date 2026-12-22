@@ -1,5 +1,5 @@
 openapi: 3.0.3
-info: {title: 7-live Web, version: 1.0.0}
+info: {title: 7 Lives Web, version: 1.0.0}
 paths:
   /api/register:
     post:

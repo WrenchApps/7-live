@@ -25,7 +25,7 @@ function Brand() {
       <span className="brand">
         <Leaf size={24} />
       </span>
-      7-live
+      7 Lives
     </div>
   );
 }
@@ -289,7 +289,7 @@ function App() {
       <article>
         <Access />
         <footer>
-          <ShieldCheck size={17} /> Acesso privado · 7-live
+          <ShieldCheck size={17} /> Acesso privado · 7 Lives
         </footer>
       </article>
     </main>

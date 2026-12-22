@@ -1,16 +1,12 @@
 <!--
 Sync Impact Report
-Versão inicial: modelo sem versão → 1.0.0
-Princípios introduzidos: I. Simplicidade, II. Especificações, III. Domínio,
-IV. Entradas por cliente, V. Privacidade, VI. Testes.
-Princípios anteriores alterados ou renomeados: nenhum.
-Seções adicionadas: princípios, tecnologias, fluxo de revisão e governança.
-Seções removidas: nenhuma. Pendências: nenhuma.
+1.0.0 → 1.0.1 — Atualização do nome público para 7 Lives.
+Princípios e seções preservados. Sem pendências.
 -->
 
-# Constituição do 7-live
+# Constituição do 7 Lives
 
-O 7-live é um aplicativo de saúde para a comunidade adventista. Esta constituição
+O 7 Lives é um aplicativo de saúde para a comunidade adventista. Esta constituição
 orienta as decisões de produto e engenharia no Android, no portal web e no backend.
 
 ## Princípios fundamentais
@@ -99,4 +95,4 @@ Use versionamento semântico. Incremente **MAJOR** ao remover ou redefinir um pr
 de modo incompatível, **MINOR** ao acrescentar princípios ou ampliar orientações
 compatíveis e **PATCH** ao esclarecer o texto sem mudar as regras.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-21
+**Version**: 1.0.1 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-22

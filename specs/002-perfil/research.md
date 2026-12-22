@@ -1,0 +1,2 @@
+# Escolhas da entrega
+Manter o perfil dentro de identidade evita duplicar a validação da sessão. A autorização é feita na própria consulta SQL pelo resumo do cookie, sem aceitar identificador externo. Uma atualização parcial preserva campos opcionais omitidos e usa valores vazios para remoção. O calendário do servidor em UTC determina o limite de nascimento. O formulário mantém rascunhos em memória apenas enquanto a sessão é válida.

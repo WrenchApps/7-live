@@ -1,6 +1,6 @@
 # Especificação funcional — Perfil e preferências
 
-**Identificador** `002-perfil` · **Criada em** 2026-12-21 · **Estado** Rascunho · **Entrega** MVP
+**Identificador** `002-perfil` · **Criada em** 2026-12-21 · **Estado** Implementada e validada localmente · **Entrega** MVP
 
 Quero personalizar meu espaço e decidir quais informações compartilhar com o portal.
 

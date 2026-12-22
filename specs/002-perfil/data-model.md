@@ -1,0 +1,2 @@
+# Perfil privado
+Uma conta tem zero ou um perfil. Uma chave estrangeira com remoção em cascata garante que o perfil acompanhe a conta. Nome obrigatório após retirar espaços. Nascimento opcional, igreja e distrito livres. Objetivos são um conjunto dos oito pilares da spec 005. Lembretes começam desligados. Sem perfil, devolver campos vazios, lista vazia e falso. Cada gravação aceita ou rejeita a alteração inteira.

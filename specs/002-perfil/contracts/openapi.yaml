@@ -1,0 +1,58 @@
+openapi: 3.0.3
+info: {title: 7 Lives Web – Perfil, version: 1.0.0}
+security: [{session: []}]
+paths:
+  /api/profile:
+    get:
+      summary: Consultar o próprio perfil ou valores iniciais
+      responses:
+        '200': {$ref: '#/components/responses/Profile'}
+        '401': {description: Sessão inválida ou expirada}
+    patch:
+      summary: Salvar nome e atualizar apenas os opcionais enviados
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Edit'}
+      responses:
+        '200': {$ref: '#/components/responses/Profile'}
+        '400': {description: Dados inválidos ou tentativa de indicar outro titular}
+        '401': {description: Sessão inválida ou expirada}
+components:
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: seven_session}
+  responses:
+    Profile:
+      description: Perfil privado. Nome vazio indica que ainda não foi preenchido.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Profile'}
+  schemas:
+    Profile:
+      type: object
+      additionalProperties: false
+      required: [name, birthDate, church, district, goals, reminders]
+      properties: &fields
+        name: {type: string, maxLength: 120}
+        birthDate:
+          description: Data até hoje em UTC ou string vazia para remover
+          oneOf:
+            - {type: string, format: date}
+            - {type: string, enum: ['']}
+        church: {type: string, maxLength: 120}
+        district: {type: string, maxLength: 120}
+        goals:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [food, water, sun, exercise, air, rest, balance, faith]
+        reminders: {type: boolean, default: false}
+    Edit:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        <<: *fields
+        name: {type: string, minLength: 1, maxLength: 120, pattern: '\S'}

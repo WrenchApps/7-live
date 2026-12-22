@@ -3,4 +3,5 @@ WORKDIR /tests
 COPY package*.json ./
 RUN npm ci --no-audit
 COPY tests ./tests
-CMD ["npm","run","e2e"]
+# The browsers share one IP and the portal's request limit.
+CMD ["npm","run","e2e","--","--workers=1"]

@@ -55,6 +55,8 @@ O primeiro ciclo prioriza o portal web e o backend. Cada [especificação](../sp
 
 ## 011 — Pull requests prontos para revisão
 
+Ao concluir cada ajuste, o Codex deve validar e publicar as mudanças da tarefa, abrir um PR para `main` se ainda não houver um para o ajuste e enviar o link ao usuário. Se já existir um PR aberto para o mesmo trabalho, atualize-o e envie o mesmo link. Essa autorização dispensa nova confirmação para o envio e a abertura do PR. O merge continua sendo uma decisão separada.
+
 Abra os pull requests do 7 Lives prontos para revisão por padrão. Use o modo rascunho (Draft) apenas quando solicitado explicitamente.
 
 ## 012 — Nome do projeto

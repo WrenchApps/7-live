@@ -8,9 +8,11 @@ import (
 	"os"
 	"seven/identity/internal/controllers"
 	"seven/identity/internal/infra/repositories"
+	"seven/identity/internal/usecases/getprofile"
 	"seven/identity/internal/usecases/login"
 	"seven/identity/internal/usecases/logout"
 	"seven/identity/internal/usecases/register"
+	"seven/identity/internal/usecases/saveprofile"
 	"seven/identity/internal/usecases/session"
 	"time"
 )
@@ -29,7 +31,12 @@ func main() {
 		log.Fatal(err)
 	}
 	s := repositories.Store{DB: db}
-	api := controllers.API{Register: register.New(s), Login: login.New(s, ttl), Session: session.New(s), Logout: logout.New(s), Secure: os.Getenv("COOKIE_SECURE") != "false"}
+	api := controllers.API{
+		Register: register.New(s), Login: login.New(s, ttl),
+		Session: session.New(s), Logout: logout.New(s),
+		GetProfile: getprofile.New(s), SaveProfile: saveprofile.New(s),
+		Secure: os.Getenv("COOKIE_SECURE") != "false",
+	}
 	server := http.Server{Addr: ":8080", Handler: api, ReadTimeout: 10 * time.Second, WriteTimeout: 15 * time.Second}
 	log.Fatal(server.ListenAndServe())
 }

@@ -13,6 +13,7 @@ import {
 import "@fontsource-variable/dm-sans";
 import "@fontsource/lora/500.css";
 import "./style.css";
+import { Profile } from "./Profile";
 import { validate } from "./validation";
 
 type Mode = "login" | "register";
@@ -79,7 +80,7 @@ function Field({
   );
 }
 
-function Access() {
+function App() {
   const [mode, setMode] = useState<Mode>("login");
   const [session, setSession] = useState<Session>();
   const [busy, setBusy] = useState(true);
@@ -115,7 +116,6 @@ function Access() {
     const conceal = () => {
       generation.current++;
       document.getElementById("private")?.setAttribute("hidden", "");
-      setSession(undefined);
     };
     const resume = () => {
       if (document.hidden) conceal();
@@ -205,75 +205,29 @@ function Access() {
 
   if (session)
     return (
-      <section id="private">
-        <h1>Meu espaço</h1>
-        <p className="subtitle break-all">{session.email}</p>
-        <button className="primary" disabled={busy} onClick={logout}>
-          Sair <LogOut size={18} />
-        </button>
+      <div id="private">
+        <header className="account-bar">
+          <Brand />
+          <span>{session.email}</span>
+          <button disabled={busy} onClick={logout}>
+            Sair <LogOut size={17} />
+          </button>
+        </header>
         {errors.form && (
           <p role="alert" className="error">
             {errors.form}
           </p>
         )}
-      </section>
+        <Profile
+          key={session.email}
+          onExpired={() => {
+            setSession(undefined);
+            setNotice("Sua sessão expirou. Entre novamente.");
+          }}
+        />
+      </div>
     );
 
-  return (
-    <section>
-      <h1>{signup ? "Crie sua conta" : "Boas-vindas!"}</h1>
-      <p className="subtitle">
-        {signup
-          ? "Comece a acompanhar seus hábitos."
-          : "Entre para acessar seu espaço pessoal."}
-      </p>
-      {notice && <p role="status">{notice}</p>}
-      <form key={mode} noValidate onSubmit={submit} className="grid gap-5">
-        <Field
-          name="email"
-          label="E-mail"
-          autoComplete="email"
-          error={errors.email}
-        />
-        <Field
-          name="password"
-          label="Senha"
-          autoComplete={signup ? "new-password" : "current-password"}
-          hint={signup ? "Use de 15 a 128 caracteres." : undefined}
-          error={errors.password}
-        />
-        {signup && (
-          <Field
-            name="confirmation"
-            label="Confirmar senha"
-            autoComplete="new-password"
-            error={errors.confirmation}
-          />
-        )}
-        {errors.form && (
-          <p role="alert" className="error">
-            {errors.form}
-          </p>
-        )}
-        <button className="primary" disabled={busy}>
-          {busy ? "Aguarde…" : signup ? "Criar conta" : "Entrar"}{" "}
-          <ArrowRight size={19} />
-        </button>
-      </form>
-      <p className="switch">
-        {signup ? "Já tem uma conta?" : "Ainda não tem uma conta?"}{" "}
-        <button
-          disabled={busy}
-          onClick={() => switchMode(signup ? "login" : "register")}
-        >
-          {signup ? "Entrar" : "Criar conta"}
-        </button>
-      </p>
-    </section>
-  );
-}
-
-function App() {
   return (
     <main>
       <aside>
@@ -287,7 +241,56 @@ function App() {
         </div>
       </aside>
       <article>
-        <Access />
+        <section>
+          <h1>{signup ? "Crie sua conta" : "Boas-vindas!"}</h1>
+          <p className="subtitle">
+            {signup
+              ? "Comece a acompanhar seus hábitos."
+              : "Entre para acessar seu espaço pessoal."}
+          </p>
+          {notice && <p role="status">{notice}</p>}
+          <form key={mode} noValidate onSubmit={submit} className="grid gap-5">
+            <Field
+              name="email"
+              label="E-mail"
+              autoComplete="email"
+              error={errors.email}
+            />
+            <Field
+              name="password"
+              label="Senha"
+              autoComplete={signup ? "new-password" : "current-password"}
+              hint={signup ? "Use de 15 a 128 caracteres." : undefined}
+              error={errors.password}
+            />
+            {signup && (
+              <Field
+                name="confirmation"
+                label="Confirmar senha"
+                autoComplete="new-password"
+                error={errors.confirmation}
+              />
+            )}
+            {errors.form && (
+              <p role="alert" className="error">
+                {errors.form}
+              </p>
+            )}
+            <button className="primary" disabled={busy}>
+              {busy ? "Aguarde…" : signup ? "Criar conta" : "Entrar"}{" "}
+              <ArrowRight size={19} />
+            </button>
+          </form>
+          <p className="switch">
+            {signup ? "Já tem uma conta?" : "Ainda não tem uma conta?"}{" "}
+            <button
+              disabled={busy}
+              onClick={() => switchMode(signup ? "login" : "register")}
+            >
+              {signup ? "Entrar" : "Criar conta"}
+            </button>
+          </p>
+        </section>
         <footer>
           <ShieldCheck size={17} /> Acesso privado · 7 Lives
         </footer>

@@ -5,18 +5,22 @@ import (
 	"io"
 	"net/http"
 	"seven/identity/internal/domain"
+	"seven/identity/internal/usecases/getprofile"
 	"seven/identity/internal/usecases/login"
 	"seven/identity/internal/usecases/logout"
 	"seven/identity/internal/usecases/register"
+	"seven/identity/internal/usecases/saveprofile"
 	"seven/identity/internal/usecases/session"
 )
 
 type API struct {
-	Register register.Handler
-	Login    login.Handler
-	Session  session.Handler
-	Logout   logout.Handler
-	Secure   bool
+	GetProfile  getprofile.Handler
+	SaveProfile saveprofile.Handler
+	Register    register.Handler
+	Login       login.Handler
+	Session     session.Handler
+	Logout      logout.Handler
+	Secure      bool
 }
 type credentials struct{ Email, Password, Confirmation string }
 
@@ -48,6 +52,17 @@ func (a API) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				http.SetCookie(w, cookie)
 			}
 		}
+	case "GET /profile":
+		result, err = a.GetProfile.Execute(ctx, token)
+	case "PATCH /profile":
+		var edit domain.ProfileEdit
+		dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 8192))
+		dec.DisallowUnknownFields()
+		if dec.Decode(&edit) != nil || dec.Decode(&struct{}{}) != io.EOF {
+			err = domain.Invalid
+			break
+		}
+		result, err = a.SaveProfile.Execute(ctx, token, edit)
 	case "GET /session":
 		result, err = a.Session.Execute(ctx, token)
 	case "POST /logout":

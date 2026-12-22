@@ -55,6 +55,18 @@ test("expiração oculta dados mesmo sem interação em tela pequena", async ({
 }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   const email = "movel@example.org";
+  await page.route("**/api/profile", (route) =>
+    route.fulfill({
+      json: {
+        name: "Ana",
+        birthDate: "",
+        church: "",
+        district: "",
+        goals: [],
+        reminders: false,
+      },
+    }),
+  );
   await page.route("**/api/session", (route) =>
     route.fulfill({
       json: { email, expiresAt: new Date(Date.now() + 1500).toISOString() },
@@ -66,6 +78,7 @@ test("expiração oculta dados mesmo sem interação em tela pequena", async ({
     page.getByText("Sua sessão expirou. Entre novamente."),
   ).toBeVisible();
   await expect(page.getByText(email)).toHaveCount(0);
+  await expect(page.getByText("Olá, Ana!")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     360,
   );

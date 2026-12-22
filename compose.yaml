@@ -11,6 +11,15 @@ services:
       test: ["CMD", "pg_isready", "-U", "seven", "-h", "127.0.0.1"]
       interval: 2s
       retries: 20
+  migrate:
+    image: postgres:17-alpine
+    environment:
+      PGPASSWORD: local-dev
+    volumes:
+      - ./backend/business/identity/migrations:/migrations:ro
+    depends_on:
+      db: {condition: service_healthy}
+    command: ["psql","-h","db","-U","seven","-v","ON_ERROR_STOP=1","-f","/migrations/002.sql"]
   identity:
     build: ./backend/business/identity
     environment:
@@ -18,7 +27,7 @@ services:
       COOKIE_SECURE: "false"
       SESSION_TTL: ${SESSION_TTL:-1h}
     depends_on:
-      db: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
   bff:
     build: "https://github.com/WrenchApps/GoWrench.git#79720059d5086e5d24478e1afa5960946a5a21ce"
     environment:
@@ -40,7 +49,7 @@ services:
     environment:
       TEST_DATABASE_URL: postgres://seven:local-dev@db/seven?sslmode=disable
     depends_on:
-      db: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
     command: ["sh", "-c", "go test ./... && go vet ./..."]
   e2e:
     profiles: [test]

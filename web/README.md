@@ -1,4 +1,4 @@
-# Portal web do 7-live
+# Portal web do 7 Lives
 
 O portal usará TypeScript, React e Vite, com Tailwind CSS e shadcn/ui na interface. O portal consumirá a [API web](../backend/entrypoint/web/).
 
